@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  /* iOS-style Glass Panel - White Theme */
+  .glass-panel {
+    @apply backdrop-blur-xl bg-white/55 border border-white/65 shadow-glass;
+  }
+  
+  /* Glass Button - Frosted iOS Style */
+  .glass-button {
+    @apply backdrop-blur-md bg-white/55 border border-white/50 shadow-button 
+           hover:bg-white/70 active:bg-white/85 active:scale-95 
+           transition-all duration-150 ease-out;
+  }
+  
+  /* Keypad Button - iOS Dialer Style */
+  .keypad-button {
+    @apply w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center
+           backdrop-blur-md bg-white/55 border border-white/50 shadow-button
+           hover:bg-white/70 active:bg-white/85 active:scale-95
+           transition-all duration-150 ease-out cursor-pointer select-none;
+  }
+  
+  /* Primary Orange Text */
+  .text-bhagwa {
+    @apply text-primary-orange;
+  }
+  
+  /* Orange Glow Effect */
+  .glow-orange {
+    box-shadow: 0 0 20px rgba(255, 106, 0, 0.3), 0 0 40px rgba(255, 106, 0, 0.15);
+  }
+  
+  /* Subtle card shadow for white backgrounds */
+  .card-shadow {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+}
+
+@layer utilities {
+  /* Smooth press animation */
+  .press-effect {
+    @apply active:scale-95 transition-transform duration-150;
+  }
+  
+  /* iOS-style thin border */
+  .border-ios {
+    @apply border border-black/[0.06];
+  }
+}
+
+body {
+  @apply bg-white text-text-primary min-h-screen overflow-hidden font-system;
+}
